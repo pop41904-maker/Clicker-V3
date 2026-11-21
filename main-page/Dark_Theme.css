@@ -1,0 +1,519 @@
+/* Settings Page */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    user-select: none;
+}
+html, body {
+    width: 100%;
+    height: 100%;
+    display: grid;
+    overflow: hidden;
+}
+
+/* Start Menu Page */
+#Menu-Block {
+    position: absolute;
+    height: 100%;
+    width: 100%;
+    background-color: rgba(51, 51, 51, 0.7);
+    z-index: 2;
+}
+.Title-Text {
+    padding-top: 2.5%;
+    text-align: center;
+    font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+    font-size: 60pt;
+    color: rgb(227, 227, 227);
+    -webkit-text-stroke: 3px black;
+}
+#Block-Button {
+    margin-top: 3%;
+    margin-left: 33%;
+    height: 70%;
+    width: 35%;
+    background-color: rgba(230, 230, 230, 0.4);
+    border-radius: 15px;
+    border: 3px solid rgb(255, 255, 255);
+    display: flex;
+    align-items: center;
+    gap: 7%;
+    flex-direction: column;
+}
+.Buttons-Menu:nth-of-type(1){
+    margin-top: 12%;
+}
+.Buttons-Menu {
+    cursor: pointer;
+    height: 11%;
+    width: 80%;
+    border: 3px solid rgb(227, 227, 227);
+    border-radius: 15px;
+    background-color: rgb(85, 85, 85);
+    color: white;
+    font-family: monospace;
+    font-size: 36pt;
+
+    transition: background-color 0.3s ease-in-out, transform 0.5s ease-in-out;
+}
+.Buttons-Menu:hover {
+    background-color: rgb(51, 51, 51);
+    transform: translateY(-7px) scale(1.04);
+}
+.Buttons-Menu:active {
+    transition: 
+        background-color 10ms ease-in-out,
+        transform 0.2s  ease-in-out,
+        color 10ms ease-in
+    ;
+    background-color: rgb(33, 33, 33);
+    color: rgb(255, 255, 255);
+    transform: translateY(-7px) scale(0.98);
+}
+
+/* Settings Block */
+#Settings {
+    margin-left: 30%;
+    margin-top: 3.5%;
+    position: absolute;
+    z-index: 3;
+    height: 87%;
+    width: 40%;
+    background-color: rgba(65, 65, 65, 0.94);
+    border: 4px solid rgb(224, 224, 224);
+    border-radius: 25px;
+}
+#Header-Settings {
+    display: flex;
+    justify-content: center;
+}
+.Close-Button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    margin-top: -3%;
+    margin-left: 97%;
+    position: absolute;
+    height: 50px;
+    width: 50px;
+    border: 3px solid rgb(255, 255, 255);
+    border-radius: 30px;
+    background-color: rgb(164, 4, 4);
+    font-size: 40pt;
+    color: rgb(247, 247, 247);
+    -webkit-text-stroke: 2px rgb(0, 0, 0);
+    transition: transform 0.4s ease-in-out, background-color 0.3s ease-in;
+}
+.Close-Button:hover {
+    transform: translateY(-3px) scale(1.06);
+    background-color: rgb(110, 0, 0);
+}
+.Close-Button:active {
+    transition: transform 0.15s linear, background-color 0.1s ease-in;
+    transform: scale(0.96);
+    background-color: rgb(49, 0, 0);
+}
+#Place-For-Settings {
+    margin-top: 2%;
+    margin-left: 3.5%;
+    width: 93%;
+    height: 80%;
+    background-color: rgb(41, 41, 41);
+    border: 3px solid rgb(226, 226, 226);
+    border-radius: 25px;
+    overflow-y: auto;
+    scrollbar-width: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+.Settins-Fields:nth-of-type(1) {
+    margin-top: 3%;
+}
+.Settins-Fields:last-child {
+    margin-bottom: 2%;
+}
+.Settins-Fields {
+    flex-shrink: 0;
+    width: 95%;
+    height: 12.5%;
+    background-color: rgb(59, 59, 59);
+    border-radius: 15px;
+    border: 3px solid rgb(231, 231, 231);
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    align-items: center;
+    gap: 10px;
+    padding: 0 3%;
+    box-sizing: border-box;
+}
+.Title-Settings {
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-size: 26pt;
+    letter-spacing: 3px;
+    color: rgb(255, 255, 255);
+    -webkit-text-stroke: 1px black;
+}
+.Place-Status {
+    align-self: end;
+    margin: 0 0 4% 0;
+    text-align: center;
+    font-family: monospace;
+    font-size: 16pt;
+    text-decoration: 2px underline;
+    color: white;
+    -webkit-text-stroke: 0.5px black;
+}
+.Status {
+    padding-left: 6px;
+    -webkit-text-stroke: 0.7px black;
+    color: rgb(255, 255, 255);
+}
+.Switch-Status {
+    grid-column: 3;
+    justify-self: end;
+    width: 100%;
+    height: 70%;
+    cursor: pointer;
+    border-radius: 15px;
+    border: 2px solid rgb(232, 232, 232);
+    background-color: rgb(50, 50, 50);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-size: 18pt;
+    color: white;
+    transition: transform 0.4s linear, background-color 0.3s linear;
+}
+.Switch-Status:hover { 
+    transform: translateX(4px) scale(1.03);
+    background-color: rgb(24, 24, 24);
+}
+.Switch-Status:active {
+    transition: transform 0.1s linear, background-color 0.05s linear;
+    transform: scale(0.98) translateX(4px);
+    background-color: rgb(0, 0, 0);
+}
+
+
+/* Game */
+#Game {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    box-sizing: border-box;
+}
+#Place-For-Click {
+    cursor: pointer;
+    height: 100%;
+    width: 45%;
+    background-color: rgb(50, 50, 50);
+}
+.ripple {
+  position: absolute;
+  pointer-events: none;
+  border-radius: 50%;
+  transform: translate(-50%, -50%) scale(0);
+  background: radial-gradient(circle,
+              rgba(255, 255, 255, 0.35) 0%,
+              rgba(223, 223, 223, 0.12) 40%,
+              rgba(183, 183, 183, 0) 70%);
+  animation: ripple 800ms ease-out forwards;
+  will-change: transform, opacity;
+}
+@keyframes ripple {
+  0% {
+    transform: translate(-50%, -50%) scale(0);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 0;
+  }
+}
+#Coin-Balance {
+    font-size: 40pt;
+    font-family: monospace;
+    text-align: center;
+    padding-top: 15%;
+    color: white;
+    -webkit-text-stroke: 1px black;
+}
+#Coin-Seccond {
+    color: gray;
+    font-size: 20pt;
+    font-family: monospace;
+    text-align: center;
+    color: lightgray;
+    -webkit-text-stroke: 0.5px white;
+    padding-top: 2%;
+}
+#Shop {
+    height: 100vh;
+    width: 55%;
+    border-left: 4px solid rgb(255, 255, 255);
+    background-color: rgb(43, 43, 43);
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+}
+#Header-Block {
+    height: 14%;
+    display: flex;
+    border-bottom: 4px dashed rgb(255, 255, 255);
+    justify-content: end;
+}
+#Open-Menu {
+    cursor: pointer;
+    margin-top: 9%;
+    margin-right: 32%;
+    height: 24%;
+    width: 10%;
+    border: 2px solid rgb(190, 190, 190);
+    border-radius: 10px;
+    background-color: rgb(68, 68, 68);
+    font-family: monospace;
+    color: white;
+    font-size: 19pt;
+    transition: transform 0.6s ease-in-out, background-color 0.5s ease-in-out;
+}
+#Open-Menu:hover {
+    transform: translateY(-5px) scale(1.1);
+    background-color: rgb(50, 50, 50);
+}
+#Open-Menu:active {
+    transition: transform 0.1s ease-in-out, background-color 0.15s ease-in-out;
+    transform: translateY(-3px) scale(0.95);
+    background-color: rgb(0, 0, 0);
+}
+#Settings-Button {
+    cursor: pointer;
+    margin-top: 7%;
+    margin-right: 2%;
+    margin-left: 33%;
+    height: 45px;
+    width: 45px;
+    border: 3px solid rgb(0, 0, 0);
+    border-radius: 30px;
+    background-color: rgb(121, 121, 121);
+    font-size: 20pt;
+    color: rgb(215, 215, 215);
+    -webkit-text-stroke: 0.3px rgb(215, 215, 215);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition:
+        background-color 0.5s ease-in-out,
+        transform 0.6s ease-in-out,
+        box-shadow 0.6s ease-in-out,
+        color 0.3s ease,
+        font-size 0.5s ease-in-out;
+}
+#Settings-Button:hover {
+    color: rgb(180, 180, 180);
+    font-size: 23pt;
+    box-shadow: 0px 5px 10px rgb(0, 0, 0);
+    background-color: rgb(118, 118, 118);
+    transform: translateY(-4px) scale(1.09);
+}
+#Settings-Button:active {
+    transition:
+        background-color 0.1s ease-in-out,
+        transform 0.2s ease-in-out,
+        box-shadow 0.2s ease-in-out,
+        color 0.05s ease,
+        font-size 0.15s ease-in-out;
+    color: white;
+    font-size: 25pt;
+    box-shadow: 0px 2px 7px rgb(96, 96, 96);
+    background-color: rgb(123, 123, 123);
+    transform: translateY(-2px) scale(0.97);
+}
+#Block-Upgrades {
+    height: 80%;
+    width: 80%;
+    margin-left: 10%;
+    margin-top: 4%;
+    overflow-y: auto;
+    overflow-x: hidden;
+    border: 4px solid rgb(255, 255, 255);
+    border-radius: 20px;
+    background-color: rgb(53, 53, 53);
+    box-sizing: border-box;
+}
+#Field-Upgrade {
+    box-sizing: border-box;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    padding-top: 20px;
+    padding-bottom: 20px;
+    padding-left: 15px;
+    padding-right: 15px;
+}
+
+/* Cards Upgrade */
+.Upgrades {
+    box-sizing: border-box;
+    width: 100%;
+    height: 100px;
+    flex-shrink: 0;
+    background-color: rgb(45, 45, 45);
+    border: 3px solid rgb(255, 255, 255);
+    border-radius: 15px;
+    display: flex;
+}
+.Image {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 0.6%;
+    margin-left: 1%;
+    height: 90%;
+    width: 10%;
+    border-radius: 10px;
+    border: 3px solid rgb(255, 255, 255);
+    background-color: rgb(62, 62, 62);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-size: 14pt;
+    text-align: center;
+    font-weight: bold;
+    color: white;
+}
+.Title {
+    margin-left: 2%;
+    height: 100%;
+    color: whitesmoke;
+    width: 40%;
+}
+.Title-Upgrade {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-size: 23pt;
+}
+.Descriptions-Upgrade {
+    font-family: monospace;
+    color: rgb(28, 28, 28);
+    font-size: 16pt;
+    max-width: 300px;
+    color: lightgray;
+}
+.Price {
+    height: 100%;
+    width: 30%;
+    font-family: monospace;
+    flex-direction: column;
+    display: flex;
+    align-items: end;
+}
+.Price-Upgrade {
+    margin-top: 6%;
+    margin-right: 9%;
+    font-size: 22pt;
+    color: whitesmoke;
+}
+.Counter-Upgrade {
+    margin-right: 8%;
+    font-size: 18pt;
+    -webkit-text-stroke: 0.5px black;
+    color: lightgray;
+}
+.Button-Buy {
+    cursor: pointer;
+    margin-left: 2%;
+    margin-top: 2.5%;
+    height: 60%;
+    width: 14%;
+    border-radius: 10px;
+    border: 2px solid rgb(206, 206, 206);
+    background-color: rgb(68, 68, 68);
+    font-family: monospace;
+    font-size: 18pt;
+    max-height: 62%;
+    max-width: 15%;
+    color: white;
+    transition: transform 0.6s ease-in-out, background-color 0.5s linear, font-size 0.35s linear;
+}
+.Button-Buy:hover {
+    font-size: 19pt;
+    transform: translateY(-5px) scale(1.05);
+    background-color: rgb(35, 35, 35);
+}
+.Button-Buy:active {
+    transition: transform 0.1s ease-in-out, background-color 0.1s linear, font-size 0.05s linear;
+    transform: translateY(-3px) scale(0.95);
+    background-color: rgb(0, 0, 0);
+    font-size: 18pt;
+}
+
+/* Stats User */
+#Stats-User {
+    margin-top: 2%;
+    margin-left: 3%;
+    position: absolute;
+    height: 70%;
+    width: 40%;
+    background-color: rgb(73, 73, 73);
+    border: 4px solid rgb(234, 234, 234);
+    border-radius: 15px;
+    z-index: 4;
+}
+#Header-Stats {
+    height: 15%;
+    width: 100%;
+    background-color: rgb(85, 85, 85);
+    border-radius: 15px;
+    display: flex;
+    justify-content: center;
+    border-bottom: 4px dashed rgb(231, 231, 231);
+}
+#Block-Datas {
+    margin-left: 2.5%;
+    margin-top: 2.5%;
+    height: 80%;
+    width: 95%;
+    border: 3px solid rgb(230, 230, 230);
+    border-radius: 10px;
+    background-color: rgb(52, 52, 52);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+.Block-Data {
+    cursor: pointer;
+    margin-top: 2%;
+    height: 13%;
+    width: 95%;
+    background-color: rgb(84, 84, 84);
+    border-radius: 10px;
+    border: 3px solid rgb(255, 255, 255);
+    display: flex;
+    align-items: center;
+    color: rgb(220, 220, 220);
+    -webkit-text-stroke: 2px rgb(0, 0, 0);
+    transition: transform 0.6s ease-in-out, background-color 0.6s ease, box-shadow 0.7s ease-in-out;
+}
+.Block-Data:hover {
+    transform: translateY(-3px) scale(1.03, 1);
+    background-color: rgb(58, 58, 58);
+    box-shadow: 2px 7px 10px rgb(15, 15, 15);
+}
+.Field-Data {
+    margin-left: 2%;
+    font-size: 28pt;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: white;
+}
+#Yellow {
+    color: rgb(241, 177, 0);
+    -webkit-text-stroke: 2px rgb(62, 40, 0);
+}
+.Data {
+    -webkit-text-stroke: 2px rgb(47, 23, 0);
+    color: rgb(207, 179, 152);
+    font-size: 30pt;
+    font-family: monospace;
+}
