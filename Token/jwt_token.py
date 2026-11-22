@@ -7,7 +7,6 @@ class TokenSchema():
         self.id_user = id_user,
         self.role = role
 
-# По хорошему поменять на id
 def access_token(user: TokenSchema):
     date = str(datetime.now())
     time_live = datetime.now(timezone.utc) + timedelta(minutes=20)
@@ -19,3 +18,10 @@ def access_token(user: TokenSchema):
     }
     token = jwt.encode(payload, SECRET_KEY, algorithm=ALGORITHM)
     return token
+
+def get_id_user_from_token(token: str):
+    try:
+        decodetoken = jwt.decode(token, SECRET_KEY, algorithms=ALGORITHM)
+        return decodetoken["id"][0][0]
+    except jwt.DecodeError:
+        return "Uncorrect token"
