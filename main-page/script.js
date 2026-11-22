@@ -70,7 +70,6 @@ const MAX_SIZE = 270;
 let balance = 0;
 let coinPerClick = 1;
 let coinPerSeconds = 0;
-
 // All Button for close and open the windows
 settingsGame.addEventListener("click", () => {settings.hidden = !settings.hidden;});
 closeSettings.addEventListener("click", () => {settings.hidden = true; formStats.hidden = true;});
@@ -81,14 +80,12 @@ openMenuButton.addEventListener("click", () => {menuBlock.hidden = false;});
 openStats.addEventListener("click", () => {formStats.hidden = !formStats.hidden;});
 // Open file
 signUpMenu.addEventListener("click", () => {window.open("../registrate/sign_up.html", "_self")})
-
 // Timer auto coins
 setInterval(() => {
     balance += coinPerSeconds;
     elementBalance.textContent = `${balance} C`;
     elementAutoCoin.textContent = `${coinPerSeconds} C/sec`;
 }, 1000);
-
 // Pole for clicked
 placeClicker.addEventListener('click', (el) => {
     // Animations click
@@ -107,7 +104,6 @@ placeClicker.addEventListener('click', (el) => {
     elementBalance.textContent = `${balance} C`;
     elementAutoCoin.textContent = `${coinPerSeconds} C/sec`;
 });
-
 // Upgrades Click
 buttonClick.forEach((el, index) => {
     el.addEventListener("click", () => {
@@ -129,7 +125,6 @@ buttonClick.forEach((el, index) => {
         }
     });
 });
-
 // Upgrades Auto Coins
 buttonAutoCoin.forEach((el, index) => {
     el.addEventListener("click", () => {
@@ -151,7 +146,6 @@ buttonAutoCoin.forEach((el, index) => {
         }
     });
 });
-
 // Change Theme
 themeSwitch.addEventListener("click", () => {
     let themeText = document.querySelectorAll(".Status")[0];
@@ -165,5 +159,17 @@ themeSwitch.addEventListener("click", () => {
     }
     else {
         console.error("Error, unknow theme.")
+    }
+});
+
+addEventListener("DOMContentLoaded", () => {
+    const check_token = localStorage.getItem("token");
+    if (check_token === null || undefined){ // Если токена нету
+        signUpMenu.hidden = false;
+        signInMenu.hidden = false;
+    }else{ // Если токен найден
+        menuBlock.hidden = true;
+        signUpMenu.hidden = true;
+        signInMenu.hidden = true;
     }
 });
