@@ -1,11 +1,21 @@
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from user_base import user_table, UserSchema, SignEmailSchema, SignNameSchema, create_user, email_sign, name_sign, get_id
-from Token.jwt_token import access_token, TokenSchema
+from data_base import items_users
+from Token.jwt_token import access_token, get_id_user_from_token, TokenSchema
 
 app = FastAPI()
+items_users()
 user_table()
 
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+# All Autho code
 @app.post("/users", tags=["Create Data"], status_code=201)
 async def register(user: UserSchema):
     try:
@@ -16,8 +26,7 @@ async def register(user: UserSchema):
         raise HTTPException(status_code=400, detail=str(result))
 
     token = access_token(TokenSchema(get_id(user_name=user.name), "User"))
-    return {"user status": True, "token access": token}
-
+    return {"user status": True, "token_access": token}
 @app.post("/users/email", tags=["Sign In"])
 async def sign_in_for_email(user: SignEmailSchema):
     try:
@@ -38,8 +47,7 @@ async def sign_in_for_email(user: SignEmailSchema):
             "email": server_answer[3],
             "role": server_answer[4],
             "create at": server_answer[5] },
-        "Access token": token}
-
+        "Access_token": token}
 @app.post("/users/name", tags=["Sign In"])
 async def sign_in_for_name(user: SignNameSchema):
     try:
@@ -60,4 +68,4 @@ async def sign_in_for_name(user: SignNameSchema):
             "email": server_answer[3],
             "role": server_answer[4],
             "create at": server_answer[5] },
-        "Access token": token}
+        "Access_token": token}
